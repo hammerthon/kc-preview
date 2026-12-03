@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#040505"><title>KCompounds audit</title>
+<meta name="description" content="What we measured on kcompounds.com, what we’d fix first, and the numbers behind the rebuild."><meta property="og:type" content="website"><meta property="og:site_name" content="KCompounds"><meta property="og:title" content="KCompounds audit"><meta property="og:description" content="What we measured on kcompounds.com, what we’d fix first, and the numbers behind the rebuild."><meta property="og:url" content="https://kcompounds.gbtech.ai/audit/"><meta property="og:image" content="https://kcompounds.gbtech.ai/assets/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCompounds concept preview: the site today next to the upgrade, on two phones"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kcompounds.gbtech.ai/assets/share-card.jpg">
+<link rel="icon" href="/next/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root { --pep:#C3FF75; --leaf:#4E9447; --serif:"Instrument Serif", Georgia, serif; --display:"Cal Sans", Inter, system-ui, sans-serif; --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --metal: linear-gradient(180deg, #040505 0%, #0A0C0B 55%, #111413 100%);
+  --sheen: linear-gradient(112deg, transparent 14%, rgba(255,255,255,.06) 33%, rgba(255,255,255,.012) 48%, transparent 64%);
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --silver: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+  --chrome: linear-gradient(180deg, #FFFFFF 8%, #DCE1DE 52%, #9AA29E 100%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.metal { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: radial-gradient(42% 70% at 78% 30%, rgba(195,255,117,.10), transparent 70%), var(--sheen), var(--metal); }
+.metal::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--brush); background-size: 520px 520px; opacity: .16; }
+.metal::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--silver); }
+.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.chrome em, h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.08em; -webkit-text-fill-color: var(--pep); background: none; letter-spacing: -.01em; }
+.wordmark { font: 400 22px/1 var(--display); letter-spacing: -.02em; display: inline-flex; align-items: baseline; gap: 2px; color: #fff; text-decoration: none; }
+.wordmark i { width: 7px; height: 7px; border-radius: 50%; background: var(--pep); box-shadow: 0 0 10px rgba(195,255,117,.6); display: inline-block; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pep); }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pep); box-shadow: 0 0 0 4px rgba(195,255,117,.16); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-pep { background: var(--pep); color: #0A0B0B; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 30px -12px rgba(195,255,117,.6); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.04); }
+.btn-ghost:hover { border-color: #fff; }
+.btn svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+:root { --bg:#FFFFFF; --ink:#0E100F; --muted:#5D6461; --line:#E4E6E4; --wash:#F5F6F5; --good:#2F6B2A; --good-bg:#EAF4E4; --bad:#B42318; --bad-bg:#FDECEA; --mid:#8A6116; --mid-bg:#FBF3DC; --old:#C9CDCB; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0A0B0B; --ink:#EDEFEE; --muted:#A3AAA6; --line:#2A2F2D; --wash:#141716; --good:#8BD17C; --good-bg:rgba(139,209,124,.12); --bad:#FF8A7A; --bad-bg:rgba(255,138,122,.12); --mid:#F2C66D; --mid-bg:rgba(242,198,109,.12); --old:#3A3F3D; color-scheme: dark; } }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-left)); }
+.ah { padding-bottom: 56px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+.top a.back { font-size: 14px; color: rgba(255,255,255,.7); text-decoration: none; }
+.top a.back:hover { color: #fff; }
+.ah h1 { font: 400 clamp(38px, 5.4vw, 68px)/1.02 var(--display); letter-spacing: -.03em; margin: 22px 0 0; max-width: 14em; }
+.ah .lead { color: rgba(255,255,255,.7); font-size: clamp(17px, 1.6vw, 19px); max-width: 700px; margin: 22px 0 0; }
+.hs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid rgba(255,255,255,.1); }
+.hs div { padding: 24px 24px 0 0; }
+.hs div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.1); }
+.hs strong { display: block; font: 400 clamp(30px, 3.6vw, 46px)/1 var(--display); letter-spacing: -.02em; }
+.hs span { display: block; margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,.58); }
+section { padding: 72px 0 0; }
+.sh { display: grid; grid-template-columns: 70px 1fr; gap: 0 10px; align-items: baseline; margin-bottom: 26px; }
+.sh .n { font: 400 15px/1 var(--display); color: var(--muted); letter-spacing: .02em; }
+.sh h2 { font: 400 clamp(28px, 3.4vw, 40px)/1.08 var(--display); letter-spacing: -.02em; margin: 0; }
+.sh p { grid-column: 2; margin: 10px 0 0; color: var(--muted); max-width: 640px; }
+/* bars */
+.bars { display: grid; gap: 26px; }
+.br { display: grid; grid-template-columns: 230px 1fr; gap: 8px 28px; align-items: center; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.br .l b { display: block; font-weight: 600; font-size: 15px; }
+.br .l span { font-size: 13px; color: var(--muted); }
+.pair { display: grid; gap: 9px; min-width: 0; }
+.bar { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center; font-size: 13px; }
+.bar > b { font-weight: 600; color: var(--muted); }
+.trk { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fill { height: 12px; border-radius: 6px; flex: none; min-width: 4px; }
+.old .fill { background: var(--old); }
+.new .fill { background: linear-gradient(90deg, #9EE25A, #C3FF75); box-shadow: 0 0 18px -2px rgba(195,255,117,.6); }
+.trk em { font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
+.new .trk em { color: var(--ink); font-weight: 650; }
+.new > b { color: var(--ink); }
+/* scorecard */
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+th { text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 15px 20px; background: var(--wash); border-bottom: 1px solid var(--line); }
+td { padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; width: 32%; }
+td.o { color: var(--muted); }
+td.y { color: var(--good); font-weight: 600; }
+td.y::before { content: "✓"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: var(--good-bg); font-size: 11px; vertical-align: 1px; }
+/* findings */
+.grp { margin-top: 34px; }
+.gh { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.c1 { background: var(--bad-bg); color: var(--bad); } .c2 { background: var(--mid-bg); color: var(--mid); } .c3 { background: var(--wash); color: var(--muted); border: 1px solid var(--line); }
+.gh span:last-child { font-size: 14px; color: var(--muted); }
+.fd { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px 40px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.fd h3 { font: 400 20px/1.25 var(--display); margin: 0; letter-spacing: -.01em; }
+.fd p { margin: 0; color: var(--muted); font-size: 15px; }
+.fd .fx { grid-column: 2; color: var(--ink); font-size: 14.5px; }
+.fd .fx b { color: var(--good); }
+/* phones */
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 44px; justify-content: start; }
+.phones figure { margin: 0; display: grid; gap: 16px; }
+.phone { border-radius: 40px; padding: 9px; background: linear-gradient(150deg, #4A504D, #121413 40%, #2B2F2D 70%, #0A0B0B); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 40px 60px -34px rgba(0,0,0,.6); }
+.phone img { width: 100%; height: auto; border-radius: 32px; aspect-ratio: 375 / 812; object-fit: cover; object-position: top; background: #fff; }
+.phones figcaption { font-size: 14.5px; color: var(--muted); }
+.phones figcaption b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
+/* stack */
+.stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.stack div { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.stack dt { font-size: 13px; color: var(--muted); padding-top: 2px; }
+.stack dd { margin: 0; font-size: 15px; }
+.scale { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 28px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.scale div { padding: 18px 20px; }
+.scale div + div { border-left: 1px solid var(--line); }
+.scale b { display: block; font: 400 28px/1.1 var(--display); }
+.scale span { font-size: 12.5px; color: var(--muted); }
+/* features */
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.ft { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ft i { width: 26px; height: 26px; border-radius: 50%; background: #0E100F; color: var(--pep); display: grid; place-items: center; font: 700 11px/1 var(--sans); font-style: normal; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.ft h3 { font: 600 16px/1.3 var(--sans); margin: 1px 0 4px; }
+.ft p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.ft.new h3::after { content: "New since the first audit"; margin-left: 8px; font: 700 9.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--pep); color: #0A0B0B; vertical-align: 2px; white-space: nowrap; }
+/* path */
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.path li { counter-increment: s; display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); position: relative; }
+.path li::before { content: counter(s, decimal-leading-zero); font: 400 26px/1 var(--display); background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 0 #000); }
+@media (prefers-color-scheme: light) { .path li::before { background: linear-gradient(180deg, #4C5250, #0E100F); -webkit-background-clip: text; background-clip: text; } }
+.path b { display: block; font-size: 16.5px; }
+.path span { color: var(--muted); font-size: 15px; }
+.fnote { margin: 22px 0 0; font-size: 14.5px; color: var(--muted); font-style: italic; }
+.note { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); max-width: 820px; }
+.cta { margin-top: 80px; padding: 64px 0; text-align: center; }
+.cta h2 { font: 400 clamp(30px, 4vw, 48px)/1.05 var(--display); letter-spacing: -.02em; margin: 14px 0 26px; }
+.cta .acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 820px) {
+  .hs { grid-template-columns: 1fr; } .hs div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 20px; }
+  .br { grid-template-columns: 1fr; }
+  .sh { grid-template-columns: 1fr; } .sh p { grid-column: 1; } .sh .n { margin-bottom: 8px; }
+  .fd { grid-template-columns: 1fr; } .fd .fx { grid-column: 1; }
+  .stack, .feats { grid-template-columns: 1fr; }
+  .scale { grid-template-columns: repeat(3, 1fr); } .scale div:nth-child(4) { border-left: 0; } .scale div:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 480px) { .phones { grid-template-columns: 1fr; max-width: 300px; } .stack div { grid-template-columns: 110px 1fr; } }
+
+.theater { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 24px; background: rgba(2,3,3,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .25s ease; }
+.theater.open { opacity: 1; }
+.th-in { position: relative; width: min(1200px, 100%, calc((100vh - 48px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 60px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); transform: scale(.97); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.th-in.tall { width: min(560px, 100%, calc((100vh - 48px) * 4 / 5)); aspect-ratio: 4 / 5; }
+.theater.open .th-in { transform: none; }
+.th-in video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.th-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font: 400 26px/1 var(--sans); cursor: pointer; }
+.btn-watch { gap: 10px; padding-left: 8px; }
+.btn-watch .pi { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0A0B0B; color: var(--pep); }
+.btn-ghost.btn-watch .pi { background: var(--pep); color: #0A0B0B; }
+.btn-watch .pi svg { width: 13px; height: 13px; margin-left: 2px; }
+@media (max-width: 560px) { .theater { padding: 10px; } }
+</style></head>
+<body>
+<header class="ah metal"><div class="wrap">
+  <div class="top"><a class="wordmark" href="/">KCompounds<i></i></a><a class="back" href="/">← Back to the preview</a></div>
+  <span class="eyebrow"><i></i>Audit · prepared for KCompounds · 2 December 2026</span>
+  <h1 class="chrome">A faster, findable KCompounds, on the <em>brand and data</em> you already have.</h1>
+  <p class="lead">KCompounds already has what’s hard to build: a record of 2,320 lab reports, a scoring method nobody else publishes, and a clear brand. The site delivering it is slower and less visible than the record deserves. We rebuilt the public side as a working concept on your live data to show the difference.</p>
+  <div class="hs"><div><strong class="chrome">4× lighter</strong><span>The Suppliers page, everything included: ≈1,000 KB today, ≈250 KB rebuilt</span></div>
+    <div><strong class="chrome">0 → 13</strong><span>Supplier names Google can read on the Suppliers page</span></div>
+    <div><strong class="chrome">1.5 → 6</strong><span>Prices visible per phone screen</span></div></div>
+</div></header>
+<main>
+<section><div class="wrap"><div class="sh"><span class="n">01</span><h2>The difference in four numbers</h2><p>Measured on the same data snapshot. Shorter is better on every row.</p></div><div class="bars"><div class="br"><div class="l"><b>Download to show Suppliers</b><span>compressed, everything included</span></div><div class="pair"><div class="bar old"><b>Today</b><div class="trk"><span class="fill" style="width:66.0%"></span><em>≈1,000 KB</em></div></div><div class="bar new"><b>Rebuild</b><div class="trk"><span class="fill" style="width:16.5%"></span><em>≈250 KB</em></div></div></div></div><div class="br"><div class="l"><b>Requests on that page</b><span>files the browser fetches</span></div><div class="pair"><div class="bar old"><b>Today</b><div class="trk"><span class="fill" style="width:66.0%"></span><em>250</em></div></div><div class="bar new"><b>Rebuild</b><div class="trk"><span class="fill" style="width:5.5%"></span><em>21</em></div></div></div></div><div class="br"><div class="l"><b>One price row on a phone</b><span>height at 375 px wide</span></div><div class="pair"><div class="bar old"><b>Today</b><div class="trk"><span class="fill" style="width:66.0%"></span><em>≈450 px</em></div></div><div class="bar new"><b>Rebuild</b><div class="trk"><span class="fill" style="width:17.6%"></span><em>≈120 px</em></div></div></div></div><div class="br"><div class="l"><b>Six supplier logos</b><span>as stored vs resized</span></div><div class="pair"><div class="bar old"><b>Today</b><div class="trk"><span class="fill" style="width:66.0%"></span><em>2.8 MB</em></div></div><div class="bar new"><b>Rebuild</b><div class="trk"><span class="fill" style="width:1.2%"></span><em>≈29 KB</em></div></div></div></div></div></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">02</span><h2>Scorecard</h2></div><div class="tw"><table><thead><tr><th>What we checked</th><th>Today</th><th>Concept rebuild</th></tr></thead><tbody><tr><td>First content on screen</td><td class="o">2.8 s, main content 3.5 s (fast desktop connection; server answered in 21 ms)</td><td class="y">Content ships inside the page, with no data file to wait for</td></tr><tr><td>Supplier names Google sees on /suppliers</td><td class="o">0 of 13</td><td class="y">13 of 13</td></tr><tr><td>Compound page headline in the HTML</td><td class="o">Empty</td><td class="y">Present on all 174</td></tr><tr><td>Structured data on compound pages</td><td class="o">None</td><td class="y">Price range, offer count, breadcrumbs</td></tr><tr><td>Supplier profiles in the sitemap</td><td class="o">0 of 13</td><td class="y">13 of 13</td></tr><tr><td>Prices visible per phone screen</td><td class="o">About 1.5</td><td class="y">About 6</td></tr><tr><td>Browse by research area</td><td class="o">No categories set</td><td class="y">12 areas</td></tr><tr><td>Delivered cost with shipping</td><td class="o">Not shown</td><td class="y">Calculator using each supplier’s US rate</td></tr><tr><td>Dark mode</td><td class="o">No</td><td class="y">Automatic, with a toggle</td></tr></tbody></table></div></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">03</span><h2>Findings</h2><p>Grouped by what to do first. Each one comes with the fix the rebuild already uses.</p></div><div class="grp"><div class="gh"><span class="chip c1">Fix first</span><span>Costs visitors and search traffic today</span></div><div class="fd"><h3>Every page waits for the whole database</h3><p>Each visit downloads the full catalog file (2.6 MB once unpacked) before rankings or prices appear. The server answers in 21 ms; the wait is the download and processing that follows. On phones over mobile data it’s longer.</p><p class=fx><b>Fix:</b> build each page with its own data in the HTML, send each page only what it shows, and refresh it when the record changes.</p></div><div class="fd"><h3>Search engines see an empty shell</h3><p>Supplier rankings, prices and lab results aren’t in the page HTML. Compound pages ship an empty headline and no structured data, and supplier profiles are missing from the sitemap. Searches like “retatrutide price per mg” or “[supplier] review” are exactly the traffic this record should win.</p><p class=fx><b>Fix:</b> pre-rendered pages, structured data and a complete sitemap. The rebuild does all three.</p></div></div><div class="grp"><div class="gh"><span class="chip c2">Fix next</span><span>Visible to visitors, quick to correct</span></div><div class="fd"><h3>Phones bury the prices</h3><p>On a phone each listing becomes a card about 450 px tall, so Tirzepatide’s 91 prices run to roughly 60 screens, after a full screen of statistics.</p><p class=fx><b>Fix:</b> compact rows, with the lowest price, highest score and most-tested seller pinned at the top.</p></div><div class="fd"><h3>The leaderboard order reads as a bug</h3><p>The list says “ranked by Testing Score” yet shows a 98 last, below a 72. It’s a score built on one report.</p><p class=fx><b>Fix:</b> label low-evidence scores as provisional so the order explains itself.</p></div><div class="fd"><h3>Supplier logos are stored at full size</h3><p>Six logos weigh 2.8 MB together; one is 1.9 MB for an icon shown at 34 px.</p><p class=fx><b>Fix:</b> request resized images from Supabase. Tested on your storage: 1.9 MB became 18 KB.</p></div><div class="fd"><h3>Cookie panel wording</h3><p>The consent panel reads as if it was written for the team rather than for visitors. For a brand built on transparency, a plain-language version is worth the small effort.</p><p class=fx><b>Fix:</b> rewrite the panel to say simply what’s collected and why.</p></div><div class="fd"><h3>Header and footer break at mid widths</h3><p>At about 800 px wide, the Sign up button is cut off and the footer description wraps one word per line.</p><p class=fx><b>Fix:</b> switch to the menu button earlier. The rebuild does this below 1,240 px.</p></div></div><div class="grp"><div class="gh"><span class="chip c3">Polish</span><span>Worth doing during a rebuild</span></div><div class="fd"><h3>No categories</h3><p>All 174 compounds have an empty category field, so there’s no way to browse by research area.</p></div><div class="fd"><h3>A supplier flag isn’t shown on the homepage</h3><p>Uther Peptide carries a lab-failure flag in the data that the homepage leaderboard doesn’t display. The rebuild shows flags on the leaderboard and the profile.</p></div><div class="fd"><h3>Heavy extras on every page</h3><p>240 separate flag images for the country menu, a 283 KB font file and about 600 KB of animation code (unpacked) load everywhere.</p></div><div class="fd"><h3>Checkout is crypto-only</h3><p>Every supplier is paid in crypto through CryptAPI, and one lists no payment network at all. Card and bank checkout through TruePay, next to crypto, would reach buyers who don’t hold crypto, subject to TruePay approving this product category.</p></div></div><p class="fnote">A couple of smaller technical points are better covered in conversation. We’ll bring them to our call.</p></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">04</span><h2>Side by side on a phone</h2><p>The same Tirzepatide prices on a 375 px screen.</p></div><div class="phones"><figure><div class="phone"><img src="/assets/audit-phone-today.jpg" alt="Today’s Tirzepatide page on a phone, showing one tall listing card" width="375" height="812" loading="lazy"></div><figcaption><b>Today</b>About one and a half listings per screen.</figcaption></figure><figure><div class="phone"><img src="/assets/audit-phone-rebuild.jpg" alt="The rebuild’s Tirzepatide prices on a phone, showing compact rows" width="375" height="812" loading="lazy"></div><figcaption><b>Concept rebuild</b>About six listings per screen, with deals, score and an Add button on each row.</figcaption></figure></div></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">05</span><h2>What the site runs on today</h2></div><dl class="stack"><div><dt>Hosting</dt><dd>Vercel, with its bot challenge switched on</dd></div><div><dt>DNS</dt><dd>Cloudflare</dd></div><div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript, no framework, with a custom design-token file</dd></div><div><dt>Data and accounts</dt><dd>Supabase (database, sign-in, file storage)</dd></div><div><dt>Analytics</dt><dd>Vercel Analytics and Speed Insights; PostHog with session replay after consent</dd></div><div><dt>Form protection</dt><dd>Cloudflare Turnstile</dd></div><div><dt>Payments</dt><dd>Crypto invoices through CryptAPI (BTC, ETH, SOL, Base, Polygon)</dd></div><div><dt>Community</dt><dd>Circle, linked from the header</dd></div><div><dt>Email</dt><dd>Google Workspace</dd></div><div><dt>Type</dt><dd>Cal Sans, self-hosted as a 283 KB file</dd></div></dl><div class="scale"><div><b>174</b><span>compounds</span></div><div><b>13</b><span>suppliers</span></div><div><b>1,019</b><span>listings</span></div><div><b>2,320</b><span>lab reports</span></div><div><b>284</b><span>articles</span></div><div><b>475</b><span>pages in the sitemap</span></div></div></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">06</span><h2>What the concept adds</h2><p>Everything below works in the preview today, on your data.</p></div><div class="feats"><div class="ft new"><i>01</i><div><h3>Ask the Lab</h3><p>Plain questions answered from the record with numbered sources, in a panel that opens on every page.</p></div></div><div class="ft new"><i>02</i><div><h3>Shopping agent</h3><p>Type a list; get the cheapest delivered cart, with each supplier’s shipping and minimum order counted.</p></div></div><div class="ft new"><i>03</i><div><h3>Side by side</h3><p>The top sellers of a compound compared row by row on price, delivered cost, score, testing and refunds.</p></div></div><div class="ft new"><i>04</i><div><h3>Supplier scorecards</h3><p>Rank, score strip, pass rate, monthly testing, catalog mix, strengths and watch-outs on every profile.</p></div></div><div class="ft new"><i>05</i><div><h3>One cart, one payment</h3><p>Grouped by supplier with minimum orders and bulk deals handled, then a four-step checkout with TruePay or crypto.</p></div></div><div class="ft"><i>06</i><div><h3>Search that knows the vendor codes</h3><p>Press ⌘K or use the homepage box. Finds compounds by name, alias or code, so “RT10” opens Retatrutide.</p></div></div><div class="ft"><i>07</i><div><h3>Best picks on every compound</h3><p>Lowest price per mg, highest Testing Score and most-tested seller, each one tap from the cart.</p></div></div><div class="ft"><i>08</i><div><h3>Delivered-price calculator</h3><p>Adds each supplier’s filed US shipping and the quantity. The cheapest kit and the cheapest delivered order are often different suppliers.</p></div></div><div class="ft"><i>09</i><div><h3>COA checker on the full record</h3><p>Paste a lab link or report number to see the result, measured amount, purity and a link to the lab’s own page.</p></div></div><div class="ft"><i>10</i><div><h3>Supplier policy sheets</h3><p>Refund and claim windows, what happens after a failed test, labs used and carriers, all from data you already collect.</p></div></div><div class="ft"><i>11</i><div><h3>A leaderboard that explains itself</h3><p>Provisional scores are labelled and supplier flags are visible.</p></div></div><div class="ft"><i>12</i><div><h3>Browse by research area</h3><p>Twelve areas across all 174 compounds, from metabolic to bioregulators to lab supplies.</p></div></div><div class="ft"><i>13</i><div><h3>Dark mode</h3><p>Follows the visitor’s device, with a toggle in the header.</p></div></div><div class="ft"><i>14</i><div><h3>A search foundation</h3><p>199 pages in the sitemap, structured data, canonical tags and descriptive titles such as “[Supplier] review: Testing Score, lab reports and prices”.</p></div></div></div></div></section>
+<section><div class="wrap"><div class="sh"><span class="n">07</span><h2>Proposed path</h2><p>Keep what works, rebuild what visitors and search engines see.</p></div><ol class="path"><li><div><b>Keep Supabase as it is</b><span>Accounts, the vendor dashboard, admin and the scoring engine stay where they are. No data migration.</span></div></li><li><div><b>Rebuild the public pages</b><span>Pre-rendered pages on Vercel, refreshed automatically when the record changes.</span></div></li><li><div><b>Bring accounts, cart and orders across</b><span>Using the existing Supabase sign-in, so every user keeps their login.</span></div></li><li><div><b>Add TruePay checkout next to crypto</b><span>Card and bank payments for buyers who don’t hold crypto.</span></div></li><li><div><b>Move the 284 articles with the same addresses</b><span>Every URL stays the same, so existing search rankings carry over.</span></div></li></ol></div></section>
+<div class="wrap"><p class="note">How this was measured: today’s figures come from kcompounds.com on 2 December 2026, in a desktop Chromium browser on a fast connection. Rebuild figures were re-measured on 3 December 2026 on the hosted preview with the same data snapshot, counting every file a first visit downloads, compressed as served, including fonts and supplier logos. Final speed scores should be confirmed with Lighthouse on a production deploy.</p></div>
+<div class="cta metal"><div class="wrap"><span class="eyebrow"><i></i>See it for yourself</span><h2 class="chrome">Both sides run on your live data.</h2>
+  <div class="acts"><a class="btn btn-pep" href="/next/">Open the upgrade <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-ghost btn-watch" data-watch="/next/video/kcompounds-explainer-16x9.mp4" data-watch-tall="/next/video/kcompounds-web-4x5.mp4" data-poster="/next/video/poster-16x9.jpg" data-poster-tall="/next/video/poster-4x5.jpg" data-title="KCompounds in 34 seconds"><span class="pi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch the film</button><a class="btn btn-ghost" href="/current/">Open the mirror</a></div></div></div>
+</main>
+<script>(function(){var th=null,last=null;function close(){if(!th)return;var b=th;th=null;b.querySelector('video').pause();document.dispatchEvent(new Event('kc-theater-close'));b.classList.remove('open');document.body.style.overflow='';setTimeout(function(){b.remove()},260);if(last)last.focus();}
+document.addEventListener('click',function(e){var w=e.target.closest('[data-watch]');if(w){e.preventDefault();var tall=!!w.dataset.watchTall&&matchMedia('(max-width: 640px), (max-aspect-ratio: 4/5)').matches;last=w;
+th=document.createElement('div');th.className='theater';th.setAttribute('role','dialog');th.setAttribute('aria-modal','true');th.setAttribute('aria-label',w.dataset.title||'Video');
+th.innerHTML='<div class="th-in'+(tall?' tall':'')+'"><video controls playsinline preload="auto" poster="'+(tall?w.dataset.posterTall:w.dataset.poster)+'"><source src="'+(tall?w.dataset.watchTall:w.dataset.watch)+'" type="video/mp4"></video><button type="button" class="th-x" aria-label="Close video">&times;</button></div>';
+document.body.appendChild(th);document.body.style.overflow='hidden';document.dispatchEvent(new Event('kc-theater-open'));requestAnimationFrame(function(){if(th)th.classList.add('open')});var p=th.querySelector('video').play();if(p&&p.catch)p.catch(function(){});th.querySelector('.th-x').focus();return;}
+if(th&&(e.target===th||e.target.closest('.th-x')))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script></body></html>

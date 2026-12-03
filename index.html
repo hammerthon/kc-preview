@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#040505"><title>KCompounds, rebuilt</title>
+<meta name="description" content="Your site today, and what it could be: a page-for-page mirror and a working upgrade, built on your live catalog of 174 compounds, 13 suppliers and 2,320 lab reports."><meta property="og:type" content="website"><meta property="og:site_name" content="KCompounds"><meta property="og:title" content="KCompounds, rebuilt"><meta property="og:description" content="Your site today, and what it could be: a page-for-page mirror and a working upgrade, built on your live catalog of 174 compounds, 13 suppliers and 2,320 lab reports."><meta property="og:url" content="https://kcompounds.gbtech.ai/"><meta property="og:image" content="https://kcompounds.gbtech.ai/assets/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCompounds concept preview: the site today next to the upgrade, on two phones"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kcompounds.gbtech.ai/assets/share-card.jpg">
+<link rel="icon" href="/next/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root { --pep:#C3FF75; --leaf:#4E9447; --serif:"Instrument Serif", Georgia, serif; --display:"Cal Sans", Inter, system-ui, sans-serif; --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --metal: linear-gradient(180deg, #040505 0%, #0A0C0B 55%, #111413 100%);
+  --sheen: linear-gradient(112deg, transparent 14%, rgba(255,255,255,.06) 33%, rgba(255,255,255,.012) 48%, transparent 64%);
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --silver: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+  --chrome: linear-gradient(180deg, #FFFFFF 8%, #DCE1DE 52%, #9AA29E 100%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.metal { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: radial-gradient(42% 70% at 78% 30%, rgba(195,255,117,.10), transparent 70%), var(--sheen), var(--metal); }
+.metal::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--brush); background-size: 520px 520px; opacity: .16; }
+.metal::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--silver); }
+.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.chrome em, h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.08em; -webkit-text-fill-color: var(--pep); background: none; letter-spacing: -.01em; }
+.wordmark { font: 400 22px/1 var(--display); letter-spacing: -.02em; display: inline-flex; align-items: baseline; gap: 2px; color: #fff; text-decoration: none; }
+.wordmark i { width: 7px; height: 7px; border-radius: 50%; background: var(--pep); box-shadow: 0 0 10px rgba(195,255,117,.6); display: inline-block; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pep); }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pep); box-shadow: 0 0 0 4px rgba(195,255,117,.16); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-pep { background: var(--pep); color: #0A0B0B; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 30px -12px rgba(195,255,117,.6); }
+.btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.04); }
+.btn-ghost:hover { border-color: #fff; }
+.btn svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+body { background: #040505; color: #fff; }
+.cv { min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-left)); }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 26px; }
+.top span:not(.wordmark) { font-size: 13px; color: rgba(255,255,255,.55); letter-spacing: .04em; }
+.hero { padding-block: 40px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 56px; align-items: center; }
+.hero h1 { font: 400 clamp(42px, 5.2vw, 72px)/1 var(--display); letter-spacing: -.03em; margin: 20px 0 0; max-width: 12em; }
+.hero .ivid { width: 100%; }
+.hero .iv-cap { margin: 14px 2px 0; max-width: none; font-size: 13px; color: rgba(255,255,255,.5); }
+.hero p { color: rgba(255,255,255,.68); font-size: clamp(17px, 1.6vw, 19.5px); max-width: 640px; margin: 22px 0 0; }
+.hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 28px; }
+.hero-note { font-size: 13px; color: rgba(255,255,255,.5); }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 48px 0 22px; }
+.door { position: relative; display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: center; padding: 26px; border-radius: 28px; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 50px 80px -50px rgba(0,0,0,.9); transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
+.door:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.28); }
+.door.up { border-color: rgba(195,255,117,.38); background: radial-gradient(80% 100% at 100% 0%, rgba(195,255,117,.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+.door.up:hover { border-color: rgba(195,255,117,.7); }
+.phone { position: relative; border-radius: 34px; padding: 8px; background: linear-gradient(150deg, #4A504D, #121413 40%, #2B2F2D 70%, #0A0B0B); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 40px 60px -30px rgba(0,0,0,.9);
+  transform: perspective(900px) rotateY(-9deg) rotateX(3deg); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.door:hover .phone { transform: perspective(900px) rotateY(-3deg) rotateX(1deg) translateY(-4px); }
+.phone::after { content: ""; position: absolute; top: 15px; left: 50%; width: 62px; height: 17px; margin-left: -31px; border-radius: 10px; background: #050606; }
+.phone img { width: 100%; height: auto; aspect-ratio: 375 / 700; object-fit: cover; object-position: top; border-radius: 27px; }
+.d-k { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.door.up .d-k { color: var(--pep); }
+.door h2 { font: 400 clamp(28px, 2.8vw, 38px)/1.05 var(--display); letter-spacing: -.02em; margin: 10px 0 10px; }
+.door p { margin: 0; color: rgba(255,255,255,.66); font-size: 15.5px; }
+.d-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 600; font-size: 15px; }
+.d-go svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.door:hover .d-go svg { transform: translateX(4px); }
+.door.up .d-go { color: var(--pep); }
+.audit { display: grid; grid-template-columns: 1.2fr 2fr auto; gap: 28px; align-items: center; padding: 24px 28px; border-radius: 24px; text-decoration: none; color: #fff;
+  border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.03); transition: border-color .3s ease, background .3s ease; }
+.audit:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.05); }
+.audit b { font: 400 26px/1.1 var(--display); display: block; }
+.audit small { color: rgba(255,255,255,.6); font-size: 14px; }
+.a-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.a-stats div { border-left: 1px solid rgba(255,255,255,.12); padding-left: 16px; }
+.a-stats strong { display: block; font: 400 26px/1.05 var(--display); }
+.a-stats span { font-size: 12.5px; color: rgba(255,255,255,.55); }
+.foot { margin-top: auto; padding-block: 36px 30px; font-size: 13px; color: rgba(255,255,255,.45); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .doors { grid-template-columns: 1fr; } .audit { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; gap: 34px; } .hero h1 { font-size: clamp(42px, 8vw, 72px); } }
+@media (max-width: 560px) {
+  .door { grid-template-columns: 1fr; padding: 20px; }
+  .phone { max-width: 230px; margin: 0 auto; transform: none; }
+  .door:hover .phone { transform: translateY(-3px); }
+  .a-stats { grid-template-columns: 1fr; }
+  .top span:not(.wordmark) { display: none; }
+}
+
+.theater { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 24px; background: rgba(2,3,3,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .25s ease; }
+.theater.open { opacity: 1; }
+.th-in { position: relative; width: min(1200px, 100%, calc((100vh - 48px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 60px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); transform: scale(.97); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.th-in.tall { width: min(560px, 100%, calc((100vh - 48px) * 4 / 5)); aspect-ratio: 4 / 5; }
+.theater.open .th-in { transform: none; }
+.th-in video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.th-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font: 400 26px/1 var(--sans); cursor: pointer; }
+.btn-watch { gap: 10px; padding-left: 8px; }
+.btn-watch .pi { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0A0B0B; color: var(--pep); }
+.btn-ghost.btn-watch .pi { background: var(--pep); color: #0A0B0B; }
+.btn-watch .pi svg { width: 13px; height: 13px; margin-left: 2px; }
+@media (max-width: 560px) { .theater { padding: 10px; } }
+/* ---------- the explainer video, inline: starts by itself (muted), tap for sound (ivid.js) ---------- */
+.ivid { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; isolation: isolate; background: #050606;
+  box-shadow: 0 60px 100px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.ivid.tall { aspect-ratio: 4 / 5; }
+.ivid video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: #050606; cursor: pointer; }
+.ivid::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  background: linear-gradient(180deg, transparent 72%, rgba(0, 0, 0, .38)); }
+.iv-snd, .iv-full { position: absolute; bottom: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 9px; height: 40px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(8, 9, 9, .6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #fff; font: 600 13.5px/1 Inter, system-ui, sans-serif; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.iv-snd { left: 16px; padding: 0 16px 0 6px; }
+.iv-snd:hover, .iv-full:hover { border-color: #C3FF75; transform: translateY(-1px); }
+.iv-snd .ic { position: relative; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #C3FF75; color: #0A0B0B; }
+.iv-snd .ic::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(195, 255, 117, .7); animation: iv-ping 2.2s ease-out infinite; }
+.ivid.sound .iv-snd .ic { background: rgba(255, 255, 255, .16); color: #fff; }
+.ivid.sound .iv-snd .ic::after { display: none; }
+.iv-snd svg, .iv-full svg { width: 16px; height: 16px; }
+.iv-full { right: 16px; width: 40px; justify-content: center; padding: 0; }
+@keyframes iv-ping { 0% { transform: scale(.85); opacity: .9; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+.iv-play { position: absolute; inset: 0; z-index: 3; margin: auto; width: 84px; height: 84px; border: 0; border-radius: 50%; display: none; place-items: center; cursor: pointer;
+  background: #C3FF75; color: #0A0B0B; box-shadow: 0 0 0 10px rgba(195, 255, 117, .18), 0 24px 50px -10px rgba(0, 0, 0, .8); }
+.iv-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.ivid.blocked:not(.live) .iv-play, .ivid.paused .iv-play { display: grid; }
+.ivid.blocked:not(.live) .iv-snd { display: none; }
+.iv-prog { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; background: rgba(255, 255, 255, .1); pointer-events: none; }
+.iv-prog i { display: block; height: 100%; background: #C3FF75; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 560px) {
+  .ivid { border-radius: 20px; }
+  .iv-snd, .iv-full { bottom: 14px; height: 38px; }
+  .iv-snd { left: 12px; } .iv-full { right: 12px; width: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .iv-snd .ic::after { animation: none; display: none; } }
+</style></head>
+<body><div class="cv metal">
+<div class="wrap top"><span class="wordmark">KCompounds<i></i></span><span>Concept preview · prepared for KCompounds</span></div>
+<div class="wrap hero"><div>
+  <span class="eyebrow"><i></i>KCompounds, rebuilt</span>
+  <h1 class="chrome">Your site today, and <em>what it could be.</em></h1>
+  <p>Two sides, one record: 174 compounds, 13 suppliers and 2,320 lab reports from your live catalog as of 2 Dec 2026. Open either side; the switch at the bottom of every page flips between them.</p>
+  <div class="hero-acts"><a class="btn btn-pep" href="/next/">Open the upgrade <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/current/">Open the mirror</a></div></div>
+  <div><figure class="ivid" data-ivid data-wide="/next/video/kcompounds-web-16x9.mp4" data-tall="/next/video/kcompounds-web-4x5.mp4" data-poster-wide="/next/video/poster-16x9.jpg" data-poster-tall="/next/video/poster-4x5.jpg" data-full-wide="/next/video/kcompounds-explainer-16x9.mp4" data-full-tall="/next/video/kcompounds-web-4x5.mp4" data-full-poster="/next/video/poster-16x9.jpg" data-full-poster-tall="/next/video/poster-4x5.jpg" data-title="KCompounds in 34 seconds"><video muted playsinline loop preload="none" poster="/next/video/poster-16x9.jpg" aria-label="KCompounds in 34 seconds: lab reports, Testing Scores and prices per mg, side by side"></video></figure><p class="iv-cap">34 seconds, made from the live record. Tap the video for the voiceover.</p></div>
+</div>
+<div class="wrap"><div class="doors">
+<a class="door" href="/current/"><div class="phone"><img src="/assets/cover-mirror.jpg" alt="The mirror on a phone: today's KCompounds home page" width="375" height="812"></div>
+  <div><span class="d-k">Side A</span><h2>The mirror</h2><p>Your site as it is today, rebuilt page for page: the same design, features and flows, on your real data.</p><span class="d-go">Open the mirror <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="door up" href="/next/"><div class="phone"><img src="/assets/cover-upgraded.jpg" alt="The upgrade on a phone: the new KCompounds home page" width="375" height="812"></div>
+  <div><span class="d-k">Side B</span><h2>The upgrade</h2><p>What it could be: Ask the Lab, a shopping agent, side-by-side comparisons, deals, supplier scorecards and one checkout across suppliers.</p><span class="d-go">Open the upgrade <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+<a class="audit" href="/audit/"><div><b>The audit</b><small>What we measured, what we’d fix first, and the numbers behind both sides.</small></div>
+  <div class="a-stats"><div><strong class="chrome">4× lighter</strong><span>the Suppliers page, everything included</span></div>
+  <div><strong class="chrome">13 of 13</strong><span>supplier names visible to Google, from 0</span></div>
+  <div><strong class="chrome">≈6 prices</strong><span>per phone screen, from about 1.5</span></div></div>
+  <span class="d-go">Read the audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="wrap foot"><span>Concept preview. Not indexed by search engines. Checkout is a demo: no payment is taken and no details are collected.</span><span>Data snapshot 2 Dec 2026</span></div>
+</div><script>(function(){var th=null,last=null;function close(){if(!th)return;var b=th;th=null;b.querySelector('video').pause();document.dispatchEvent(new Event('kc-theater-close'));b.classList.remove('open');document.body.style.overflow='';setTimeout(function(){b.remove()},260);if(last)last.focus();}
+document.addEventListener('click',function(e){var w=e.target.closest('[data-watch]');if(w){e.preventDefault();var tall=!!w.dataset.watchTall&&matchMedia('(max-width: 640px), (max-aspect-ratio: 4/5)').matches;last=w;
+th=document.createElement('div');th.className='theater';th.setAttribute('role','dialog');th.setAttribute('aria-modal','true');th.setAttribute('aria-label',w.dataset.title||'Video');
+th.innerHTML='<div class="th-in'+(tall?' tall':'')+'"><video controls playsinline preload="auto" poster="'+(tall?w.dataset.posterTall:w.dataset.poster)+'"><source src="'+(tall?w.dataset.watchTall:w.dataset.watch)+'" type="video/mp4"></video><button type="button" class="th-x" aria-label="Close video">&times;</button></div>';
+document.body.appendChild(th);document.body.style.overflow='hidden';document.dispatchEvent(new Event('kc-theater-open'));requestAnimationFrame(function(){if(th)th.classList.add('open')});var p=th.querySelector('video').play();if(p&&p.catch)p.catch(function(){});th.querySelector('.th-x').focus();return;}
+if(th&&(e.target===th||e.target.closest('.th-x')))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script><script>/* KCompounds concept rebuild · the explainer video, inline.
+   Starts on its own as soon as it is on screen (muted: every browser blocks sound until the viewer taps), loops
+   quietly, and plays from the top with the voiceover on a tap. Phones get the 4:5 cut. The file starts loading
+   while the video is still a couple of screens away, so it is already running when you reach it. If the browser
+   refuses to autoplay (Low Power Mode, data saver) a play button shows instead. It pauses off screen, in a
+   background tab, and while the full-screen player is open. Shared by the cover page and the upgrade. */
+(function () {
+  var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
+  var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  var tallMQ = matchMedia('(max-width: 640px), (max-aspect-ratio: 4/5)');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  var ICON_FULL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var attr = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+
+  function mount(box) {
+    var v = box.querySelector('video');
+    if (!v || box.__ivid) return;
+    box.__ivid = true;
+    var d = box.dataset;
+    // controls: a play button (only shown if autoplay is refused), the sound pill, full screen (the page's [data-watch] player), progress
+    box.insertAdjacentHTML('beforeend', '<button type="button" class="iv-play" aria-label="Play with sound">' + ICON_PLAY + '</button>' +
+      '<button type="button" class="iv-snd"></button>' +
+      (d.fullWide ? '<button type="button" class="iv-full" aria-label="Watch full screen with sound" data-watch="' + attr(d.fullWide) + '" data-watch-tall="' + attr(d.fullTall) +
+        '" data-poster="' + attr(d.fullPoster) + '" data-poster-tall="' + attr(d.fullPosterTall) + '" data-title="' + attr(d.title) + '">' + ICON_FULL + '</button>' : '') +
+      '<div class="iv-prog" aria-hidden="true"><i></i></div>');
+    var snd = box.querySelector('.iv-snd'), big = box.querySelector('.iv-play'), bar = box.querySelector('.iv-prog i');
+    var tall = !!box.dataset.tall && tallMQ.matches;
+    box.classList.toggle('tall', tall);
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    var poster = tall ? box.dataset.posterTall : box.dataset.posterWide;
+    if (poster) v.poster = poster;
+    var src = tall ? box.dataset.tall : box.dataset.wide, loaded = false;
+    var load = function () { if (loaded) return; loaded = true; v.preload = 'auto'; v.src = src; v.load(); };
+
+    var sound = false, userPaused = false, held = false, inView = false, raf = 0;
+    var paint = function () {
+      snd.setAttribute('aria-pressed', String(sound));
+      snd.setAttribute('aria-label', sound ? 'Turn the sound off' : 'Play from the start with sound');
+      snd.innerHTML = '<span class="ic">' + (sound ? ICON_ON : ICON_OFF) + '</span><span>' + (sound ? 'Sound on' : 'Tap for sound') + '</span>';
+      box.classList.toggle('sound', sound);
+    };
+    var tick = function () {
+      if (bar && v.duration) bar.style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration) + ')';
+      raf = v.paused ? 0 : requestAnimationFrame(tick);
+    };
+    var go = function () {
+      if (userPaused || held || !inView || document.hidden) return;
+      if (still && !sound) { load(); box.classList.add('blocked'); return; }   // reduced motion: wait for a tap
+      load();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { if (v.paused) box.classList.add('blocked'); });
+    };
+    var withSound = function () {
+      load(); sound = true; userPaused = false; box.classList.remove('blocked');
+      v.muted = false; v.loop = false; v.currentTime = 0;
+      var p = v.play(); if (p && p.catch) p.catch(function () { });
+      paint();
+    };
+    var silent = function () { sound = false; v.muted = true; v.loop = true; paint(); };
+
+    v.addEventListener('playing', function () { box.classList.add('live'); box.classList.remove('blocked', 'paused'); if (!raf) raf = requestAnimationFrame(tick); });
+    v.addEventListener('pause', function () { box.classList.toggle('paused', userPaused); });
+    // after a run with sound, settle back into the quiet loop
+    v.addEventListener('ended', function () { silent(); v.currentTime = 0; go(); });
+    snd.addEventListener('click', function (e) { e.stopPropagation(); if (sound) silent(); else withSound(); });
+    big.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (sound && v.currentTime > 0 && !v.ended) { userPaused = false; go(); } else withSound();   // resume a paused run, or start one
+    });
+    // tapping the picture: first tap brings the sound in; after that it pauses and resumes
+    v.addEventListener('click', function () {
+      if (!sound) { withSound(); return; }
+      if (v.paused) { userPaused = false; go(); } else { userPaused = true; v.pause(); }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '200% 0px' }).observe(box);
+      new IntersectionObserver(function (es) {
+        var e = es[0];
+        inView = e.isIntersecting && e.intersectionRatio >= 0.35;
+        if (inView) go(); else if (!e.isIntersecting || e.intersectionRatio < 0.1) v.pause();
+      }, { threshold: [0, 0.1, 0.35] }).observe(box);
+    } else { inView = true; go(); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else go(); });
+    document.addEventListener('kc-theater-open', function () { held = true; v.pause(); if (sound) silent(); });
+    document.addEventListener('kc-theater-close', function () { held = false; go(); });
+    paint();
+  }
+
+  var all = function () { Array.prototype.forEach.call(document.querySelectorAll('[data-ivid]'), mount); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script></body></html>
